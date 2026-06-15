@@ -45,12 +45,30 @@ export default function Services({ darkMode, onExplorePortfolio, id }: ServicesP
   };
 
   return (
-    <section
+    <motion.section
       id={id || "services"}
       className="py-24 px-4 max-w-7xl mx-auto relative cursor-default"
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, margin: "-100px" }}
+      variants={{
+        hidden: { opacity: 0 },
+        visible: {
+          opacity: 1,
+          transition: {
+            staggerChildren: 0.15,
+          }
+        }
+      }}
     >
       {/* Editorial section header */}
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-16 gap-8 border-b pb-8 dark:border-white/5 border-black/5">
+      <motion.div 
+        variants={{
+          hidden: { opacity: 0, y: 30 },
+          visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } }
+        }}
+        className="flex flex-col lg:flex-row lg:items-end justify-between mb-16 gap-8 border-b pb-8 dark:border-white/5 border-black/5"
+      >
         <div>
           <span className="font-mono text-[10px] tracking-widest text-gray-500 uppercase block mb-3">
             01. CAPABILITIES & MASTERY
@@ -62,10 +80,16 @@ export default function Services({ darkMode, onExplorePortfolio, id }: ServicesP
         <p className={`font-sans text-xs md:text-sm max-w-md ${darkMode ? "text-gray-400" : "text-gray-600"} leading-relaxed`}>
           We craft sleek media elements and brand identities designed to captivate high-profile customers. Every line, keyframe, and chromatic scale is adjusted with surgical precision.
         </p>
-      </div>
+      </motion.div>
 
       {/* Grid: Left - Detailed Accordion View, Right - Core Feature Previews */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <motion.div 
+        variants={{
+          hidden: { opacity: 0, y: 40 },
+          visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } }
+        }}
+        className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"
+      >
         {/* Accordions */}
         <div className="lg:col-span-7 flex flex-col gap-4">
           {SERVICES.map((srv) => {
@@ -180,7 +204,7 @@ export default function Services({ darkMode, onExplorePortfolio, id }: ServicesP
             }} 
           />
         </div>
-      </div>
-    </section>
+      </motion.div>
+    </motion.section>
   );
 }

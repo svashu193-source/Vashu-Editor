@@ -18,6 +18,7 @@ import Testimonials from "./components/Testimonials";
 import ContactForm from "./components/ContactForm";
 import Footer from "./components/Footer";
 import InteractiveBackdrop from "./components/InteractiveBackdrop";
+import LiquidGlassNavbar from "./components/LiquidGlassNavbar";
 
 export default function App() {
   const [darkMode, setDarkMode] = useState(true);
@@ -130,6 +131,9 @@ export default function App() {
 
       {/* FOOTER */}
       <Footer darkMode={darkMode} id="footer" />
+
+      {/* Floating Liquid Glass Bottom Navigation & iOS 26 Studio Lab */}
+      <LiquidGlassNavbar />
 
       {/* Interactive Micro-feedback follow glows, cursor ripples and click audios */}
       <InteractiveBackdrop />

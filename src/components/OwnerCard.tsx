@@ -48,15 +48,15 @@ export default function OwnerCard({ darkMode, onContactClick }: OwnerCardProps) 
             <UserCheck className="w-4 h-4 text-gray-500" />
           </div>
 
-          {/* Vashu Singh Profile Segment */}
+          {/* Vashu Singh Profile Segment with Custom Luxury Monogram (Photo Removed) */}
           <div className="flex items-center gap-4 mb-6">
-            <div className="relative w-16 h-16 rounded-full overflow-hidden border-2 dark:border-white/10 border-black/10 shadow-lg scale-102 group-hover/owner:scale-105 transition-transform duration-500">
-              <img
-                src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=200&auto=format"
-                alt="Vashu Singh"
-                className="w-full h-full object-cover"
-                referrerPolicy="no-referrer"
-              />
+            <div className="relative w-16 h-16 rounded-full flex items-center justify-center border-2 dark:border-white/15 border-black/15 shadow-lg scale-102 group-hover/owner:scale-105 transition-transform duration-500 bg-gradient-to-br from-neutral-900 to-black">
+              {/* Luxury gold/metallic style monogram */}
+              <span className="font-display font-black text-lg tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-neutral-200 via-white to-neutral-400 pl-0.5">
+                VS
+              </span>
+              {/* Subtle inner ambient ring */}
+              <div className="absolute inset-1 rounded-full border border-white/5 pointer-events-none" />
             </div>
             <div>
               <h3 className="font-display font-black text-2xl tracking-tighter">Vashu Singh</h3>

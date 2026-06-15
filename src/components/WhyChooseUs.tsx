@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import { motion } from "motion/react";
 import { WHY_CHOOSE_US } from "../data";
 import { Zap, ShieldCheck, RotateCcw, Headphones, Award } from "lucide-react";
 
@@ -29,10 +30,42 @@ export default function WhyChooseUs({ darkMode, id }: WhyChooseUsProps) {
     }
   };
 
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.12,
+      },
+    },
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 30 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: 0.8,
+        ease: [0.16, 1, 0.3, 1], // premium custom cubic-bezier
+      },
+    },
+  };
+
   return (
-    <section id={id || "why-choose-us"} className="py-24 px-4 max-w-7xl mx-auto relative overflow-hidden">
+    <motion.section 
+      id={id || "why-choose-us"} 
+      className="py-24 px-4 max-w-7xl mx-auto relative overflow-hidden"
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, margin: "-100px" }}
+      variants={containerVariants}
+    >
       {/* Editorial Title */}
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-16 gap-8 border-b pb-8 dark:border-white/5 border-black/5">
+      <motion.div 
+        variants={itemVariants}
+        className="flex flex-col lg:flex-row lg:items-end justify-between mb-16 gap-8 border-b pb-8 dark:border-white/5 border-black/5"
+      >
         <div>
           <span className="font-mono text-[10px] tracking-widest text-gray-500 uppercase block mb-3">
             03. REPUTATION & VALUES
@@ -44,13 +77,14 @@ export default function WhyChooseUs({ darkMode, id }: WhyChooseUsProps) {
         <p className={`font-sans text-xs md:text-sm max-w-md ${darkMode ? "text-gray-400" : "text-gray-600"} leading-relaxed`}>
           We strip administrative bulk and focus purely on absolute visual craft. Here is how our production pipeline ensures perfection for your brand.
         </p>
-      </div>
+      </motion.div>
 
       {/* Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {WHY_CHOOSE_US.map((item, idx) => (
-          <div
+          <motion.div
             key={item.title}
+            variants={itemVariants}
             className={`p-8 rounded-3xl border transition-all duration-300 hover:-translate-y-1 hover:shadow-xl ${
               darkMode
                 ? "glass-panel-dark border-white/5 hover:border-white/15"
@@ -73,9 +107,9 @@ export default function WhyChooseUs({ darkMode, id }: WhyChooseUsProps) {
             <p className={`font-sans text-xs leading-relaxed ${darkMode ? "text-gray-400" : "text-gray-600"}`}>
               {item.description}
             </p>
-          </div>
+          </motion.div>
         ))}
       </div>
-    </section>
+    </motion.section>
   );
 }
